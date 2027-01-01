@@ -165,33 +165,27 @@
       }
     }
     ctx.setLineDash([]);
+    if (actual) reference.actual.forEach((path, i) => {
+      if (!path[k]) return;
+      const [x, y] = project(path[k]);
+      const estimate = primary[i][k];
+      const [u, v] = estimate ? project(estimate) : [Infinity, Infinity];
+      const near = Math.hypot(x - u, y - v) < 16 * markerScale;
+      const r = (near ? 16 : 9) * markerScale;
+      for (const [color, width] of [["#091422", 6], ["white", 3]]) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width * markerScale;
+        line(ctx, [x - r, y], [x + r, y]);
+        line(ctx, [x, y - r], [x, y + r]);
+      }
+    });
     const present = [];
     primary.forEach((path, i) => {
       if (path[k] === null) return;
       present.push(i + 1);
-      let [x, y] = project(path[k]);
-      if (actual) {
-        const measured = reference.actual[i][k];
-        const [u, v] = measured ? project(measured) : [x, y];
-        const offset = 23 * markerScale;
-        const labelX = x + (x < u ? -offset : offset);
-        const labelY = y + (y < v ? -offset : offset);
-        ctx.strokeStyle = colors[i];
-        ctx.lineWidth = 2;
-        line(ctx, [x, y], [labelX, labelY]);
-        ctx.strokeStyle = "#fff";
-        line(ctx, [x, y], [u, v]);
-        ctx.beginPath();
-        ctx.arc(x, y, 7 * markerScale, 0, Math.PI * 2);
-        ctx.fillStyle = colors[i];
-        ctx.fill();
-        ctx.strokeStyle = "#101c29";
-        ctx.stroke();
-        x = labelX;
-        y = labelY;
-      }
+      const [x, y] = project(path[k]);
       ctx.beginPath();
-      ctx.arc(x, y, 10 * markerScale, 0, 2 * Math.PI);
+      ctx.arc(x, y, 11 * markerScale, 0, 2 * Math.PI);
       ctx.fillStyle = colors[i];
       ctx.fill();
       ctx.strokeStyle = "#101c29";
@@ -199,18 +193,9 @@
       ctx.stroke();
       ctx.font = `700 ${13 * markerScale}px system-ui`;
       ctx.fillStyle = "#0b111a";
-      ctx.fillText(i + 1, x - 4 * markerScale, y + 4.5 * markerScale);
-    });
-    if (actual) reference.actual.forEach(path => {
-      if (!path[k]) return;
-      const [x, y] = project(path[k]);
-      const r = 9 * markerScale;
-      for (const [color, width] of [["#091422", 6], ["white", 3]]) {
-        ctx.strokeStyle = color;
-        ctx.lineWidth = width * markerScale;
-        line(ctx, [x - r, y], [x + r, y]);
-        line(ctx, [x, y - r], [x, y + r]);
-      }
+      ctx.textAlign = "center";
+      ctx.fillText(i + 1, x, y + 4.5 * markerScale);
+      ctx.textAlign = "start";
     });
     ctx.fillStyle = "#e9eff5";
     ctx.fillRect(26, h - 26, project([0, 100])[0] - project([0, 0])[0], 2);
