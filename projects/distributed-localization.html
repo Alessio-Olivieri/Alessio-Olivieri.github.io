@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
+
 <title>Five robots, unreliable links</title>
-<meta name="description" content="A precomputed replay of five robots localizing with unreliable peer-to-peer communication.">
+<meta name="description" content="Explore how five robots estimate their positions when messages go missing.">
 <link rel="canonical" href="https://alessio-olivieri.github.io/projects/distributed-localization.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/showcase.css">
 <link rel="stylesheet" href="../assets/projects/p14.css">
@@ -22,22 +25,39 @@
 </header>
 <main id="main">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../projects.html">Projects</a><span aria-hidden="true">/</span><span>Five robots, unreliable links</span></nav>
-<section class="page-hero case-hero">
-<span class="eyebrow">MULTI-ROBOT LOCALIZATION · PRIVATE PREVIEW</span>
-<h1>Five robots, unreliable links</h1>
-<p class="lead">What happens to localization when five robots can no longer count on their messages getting through?</p>
-<p>Across eight held-out UTIAS MR.CLAM recordings, mean causal position error was 0.331 m with no packet loss, 0.325 m at 50% loss and 0.406 m with no communication. Complete isolation hurt on average; moderate packet loss did not always worsen position accuracy.</p>
-<div class="chips"><span class="chip">Gaussian belief propagation</span><span class="chip">SE(2)</span><span class="chip">Fixed lag</span></div>
-</section>
+<section class="intro14">
+<div><span class="eyebrow">Robotics · Interactive study</span>
+<h1>Five robots. <em>Unreliable links.</em></h1>
+<p>I built a system that lets each robot estimate its position using its own sensors and messages from nearby robots. Then I replayed real journeys and deliberately dropped messages.</p>
+<div class="actions"><a class="button" href="#replay" id="jump14">Explore the replay ↓</a><a class="text-link" href="#method">How it works</a></div></div>
+<fieldset class="quick14">
+<legend>Compare message loss</legend>
+<div class="lab14"><span>Messages lost</span><span>Recording 2 · 02:32</span></div>
+<div class="options14">
+<input id="none14" type="radio" name="loss14" value="gbp-fit" checked><label for="none14">0%</label>
+<input id="half14" type="radio" name="loss14" value="loss-50"><label for="half14">50%</label>
+<input id="all14" type="radio" name="loss14" value="loss-100"><label for="all14">100%</label>
+</div><div aria-live="polite"><div class="sample sample-0"><img width="650" height="360" src="/assets/projects/p14-paths-0.svg" alt="Estimated paths of five robots, each with a numbered endpoint.">
+ <div class="reading"><strong>18.7 cm</strong><span>Position error over the full run</span></div>
+ <p>All messages get through.</p></div><div class="sample sample-50"><img width="650" height="360" src="/assets/projects/p14-paths-50.svg" alt="Estimated paths of five robots, each with a numbered endpoint.">
+ <div class="reading"><strong>19.0 cm</strong><span>Position error over the full run</span></div>
+ <p>Losing half the messages adds just 3 mm of error in this run.</p></div><div class="sample sample-100"><img width="650" height="360" src="/assets/projects/p14-paths-100.svg" alt="Estimated paths of five robots, each with a numbered endpoint.">
+ <div class="reading"><strong>26.8 cm</strong><span>Position error over the full run</span></div>
+ <p>Each robot now relies on its own sensors and the map.</p></div></div></fieldset></section>
+<section class="finding14"><div><span class="eyebrow">Across eight test recordings</span>
+<h2>18% less position error</h2>
+<p>Reliable communication helped compared with complete isolation. Losing half the messages had little effect on the average, though the outcome varied by recording.</p></div>
+<div class="bars14"><div><span>All delivered</span><i style="width:81.69%"></i><b>33.1 cm</b></div><div><span>Half lost</span><i style="width:80.2%"></i><b>32.5 cm</b></div><div><span>No contact</span><i style="width:100%"></i><b>40.6 cm</b></div></div></section>
 <article class="story p14">
-<h2>Precomputed replay</h2>
-<p>UTIAS MR.CLAM session 2 · seed 14 · fitted calibration · one-second ticks · 30-pose window · three GBP rounds per tick. The controls select saved runs; they do not simulate packet events or rerun inference.</p>
+<h2 id="replay">Follow the five robots</h2>
+<p>Press Play to follow the numbered robots. Solid lines trace each robot’s own estimate. Dashed paths show what a single computer calculated using everyone’s data.</p>
+<p class="context14">This replay uses saved estimates from recording 2. Change the loss rate or communication range to compare tested runs.</p>
 <div id="p14-interactive" hidden>
   <div class="p14-controls">
-    <label>Communication sweep
+    <label>What to change
       <select id="p14-sweep"><option value="loss">Packet loss</option><option value="range">Range limit</option></select>
     </label>
-    <label>Tested setting
+    <label>Tested value
       <select id="p14-scenario"></select>
     </label>
     <label>Estimate type
@@ -78,8 +98,8 @@
       </div>
     </figure>
     <section class="p14-card p14-traffic">
-      <h3>Link activity at this tick</h3>
-      <p>Verified transport replay; all three rounds, both directions. Counts are for the selected GBP setting.</p>
+      <h3>Messages this second</h3>
+      <p>Green lines show deliveries. Pink dashes show lost messages. Purple dots mark links out of range.</p>
       <div id="p14-traffic-bar" class="p14-traffic-bar" aria-hidden="true"><span></span><span></span><span></span></div>
       <dl class="p14-traffic-totals">
         <div><dt class="p14-delivered">Delivered</dt><dd id="p14-tick-delivered">—</dd></div>
@@ -96,7 +116,7 @@
       </details>
     </section>
   </div>
-  <h3>Accuracy and communication · entire selected run</h3>
+  <details class="more14"><summary>Inspect the numbers and sensor calibration</summary><h3>Accuracy and communication · entire selected run</h3>
   <dl id="p14-metrics" class="p14-metrics" aria-live="polite"></dl>
   <div class="p14-diagnostics">
     <section class="p14-card">
@@ -122,7 +142,7 @@
     </section>
   </div>
   <p id="p14-fingerprint"></p>
-</div>
+</details></div>
 <p id="p14-status" role="status" hidden></p>
 <figure id="p14-static" class="figure">
   <img src="/assets/projects/p14-replay.svg" width="720" height="418" alt="Five robot paths in session 2 with lossless communication; GBP is solid and central is dashed.">
@@ -138,18 +158,23 @@
 <tr><th scope="row">Central fit</th><td>0.181</td></tr>
 </tbody>
 </table>
-<h2>What is being compared?</h2>
+<h2 id="method">How the robots find their way</h2>
+<p>A robot can estimate how far it has travelled from its wheel motion. Small errors add up. Seeing a landmark on the map helps correct the estimate. Seeing another robot helps too, if the two can share what they know about their positions.</p>
+<p>I implemented three ways to estimate position in Python. Each robot could work alone, share estimates with its neighbors, or send all its data to one computer. I checked the results against positions measured independently by motion capture.</p>
+<details class="more14"><summary>Engineering notes and experimental setup</summary>
+<p>The distributed solver uses Gaussian belief propagation (GBP). Recording 2 uses seed 14, fitted calibration, one-second steps and three message rounds per step. The headline compares mean causal trajectory error across recordings 2–9, with three seeds per recording.</p>
 <p>Each robot combines odometry and range/bearing observations in a local pose window. In the distributed solve, neighbors exchange Gaussian summaries; the central fit instead solves the joint problem. The displayed window marks the most recent 30 ticks, including startup; the plotted states can be absent when inputs do not support an estimate.</p>
 <p>Absolute trajectory error (ATE) is RMS position error against withheld motion capture. Paired changes use common valid timestamps against the lossless fit. Real-data calibration numbers are disagreement with the central fit, not error against known offsets. Packet counts include requests and replies over the whole selected run. The two methods and communication settings need not rank the same across recordings.</p>
 <p>Link counts come from instrumenting the deterministic packet transport and matching every resulting tick to its verified ledger, not from radio measurements. A blocked packet did not pass the range gate; a dropped one passed the gate but was lost. Links join displayed estimates only when both endpoint positions are available.</p>
-<p>Coordinates use a shifted origin and centimetre rounding. Only derived estimates and packet counts are included; no motion-capture traces, raw map coordinates or packet identities are included. This study is provisional; professor agreement is pending.</p>
+<p>The replay shows estimated positions rounded to centimetres with a shifted origin.</p>
 <h2>Sources</h2>
 <ul><li><a href="https://arxiv.org/abs/2401.15036">Murai et al. · Distributed localization and auto-calibration with GBP</a></li>
 <li><a href="https://arxiv.org/abs/2202.03314">Murai et al. · A Robot Web for distributed localization</a></li>
-<li><a href="https://doi.org/10.1177/0278364911398404">Leung et al. · UTIAS MR.CLAM dataset</a></li></ul>
+<li><a href="https://doi.org/10.1177/0278364911398404">Leung et al. · UTIAS MR.CLAM dataset</a></li></ul></details>
+<div class="actions"><a class="button" href="mailto:olivieri.1973323@studenti.uniroma1.it">Contact Alessio ↗</a><a href="../projects.html">See more projects</a></div>
 </article>
 </main>
-<footer><span>© 2026 Alessio Olivieri</span><span><a href="../projects.html">Projects</a></span></footer>
+<footer><span>© 2027 Alessio Olivieri</span><span><a href="../projects.html">Projects</a></span></footer>
 </div>
 </body>
 </html>

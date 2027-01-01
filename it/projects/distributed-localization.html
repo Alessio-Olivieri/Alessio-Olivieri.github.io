@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
+
 <title>Cinque robot, connessioni instabili</title>
-<meta name="description" content="Riproduzione precalcolata della localizzazione di cinque robot con comunicazione tra pari inaffidabile.">
+<meta name="description" content="Scopri come cinque robot stimano la propria posizione quando si perdono i messaggi.">
 <link rel="canonical" href="https://alessio-olivieri.github.io/it/projects/distributed-localization.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/showcase.css">
 <link rel="stylesheet" href="/assets/projects/p14.css">
@@ -22,22 +25,39 @@
 </header>
 <main id="main">
 <nav class="breadcrumbs" aria-label="Percorso di navigazione"><a href="/it/projects.html">Progetti</a><span aria-hidden="true">/</span><span>Cinque robot, connessioni instabili</span></nav>
-<section class="page-hero case-hero">
-<span class="eyebrow">LOCALIZZAZIONE MULTI-ROBOT · ANTEPRIMA PRIVATA</span>
-<h1>Cinque robot, connessioni instabili</h1>
-<p class="lead">Che cosa succede alla localizzazione quando cinque robot non possono contare sulla consegna dei loro messaggi?</p>
-<p>Nelle otto registrazioni UTIAS MR.CLAM tenute da parte per la valutazione, l'errore medio di posizione causale è stato di 0,331 m senza perdita di pacchetti, 0,325 m con il 50% di perdita e 0,406 m senza comunicazione. L'isolamento completo ha peggiorato il risultato medio; una perdita moderata non ha sempre ridotto la precisione di posizione.</p>
-<div class="chips"><span class="chip">Propagazione gaussiana delle credenze</span><span class="chip">SE(2)</span><span class="chip">Finestra a ritardo fisso</span></div>
-</section>
+<section class="intro14">
+<div><span class="eyebrow">Robotica · Studio interattivo</span>
+<h1>Cinque robot. <em>Rete instabile.</em></h1>
+<p>Ho sviluppato un sistema con cui ogni robot stima la propria posizione usando i suoi sensori e i messaggi dei robot vicini. Poi ho riprodotto percorsi reali simulando la perdita di messaggi.</p>
+<div class="actions"><a class="button" href="#replay" id="jump14">Esplora il replay ↓</a><a class="text-link" href="#method">Come funziona</a></div></div>
+<fieldset class="quick14">
+<legend>Confronta la perdita di messaggi</legend>
+<div class="lab14"><span>Messaggi persi</span><span>Registrazione 2 · 02:32</span></div>
+<div class="options14">
+<input id="none14" type="radio" name="loss14" value="gbp-fit" checked><label for="none14">0%</label>
+<input id="half14" type="radio" name="loss14" value="loss-50"><label for="half14">50%</label>
+<input id="all14" type="radio" name="loss14" value="loss-100"><label for="all14">100%</label>
+</div><div aria-live="polite"><div class="sample sample-0"><img width="650" height="360" src="/assets/projects/p14-paths-0.svg" alt="Percorsi stimati di cinque robot, ciascuno con un punto finale numerato.">
+ <div class="reading"><strong>18,7 cm</strong><span>Errore di posizione sull’intera prova</span></div>
+ <p>Tutti i messaggi arrivano.</p></div><div class="sample sample-50"><img width="650" height="360" src="/assets/projects/p14-paths-50.svg" alt="Percorsi stimati di cinque robot, ciascuno con un punto finale numerato.">
+ <div class="reading"><strong>19,0 cm</strong><span>Errore di posizione sull’intera prova</span></div>
+ <p>In questa prova, perdere metà dei messaggi aggiunge solo 3 mm di errore.</p></div><div class="sample sample-100"><img width="650" height="360" src="/assets/projects/p14-paths-100.svg" alt="Percorsi stimati di cinque robot, ciascuno con un punto finale numerato.">
+ <div class="reading"><strong>26,8 cm</strong><span>Errore di posizione sull’intera prova</span></div>
+ <p>Ora ogni robot si affida solo ai propri sensori e alla mappa.</p></div></div></fieldset></section>
+<section class="finding14"><div><span class="eyebrow">Su otto registrazioni di test</span>
+<h2>18% di errore in meno</h2>
+<p>Comunicare senza perdite ha migliorato la precisione rispetto all’isolamento totale. Perdere metà dei messaggi ha inciso poco sulla media, con risultati diversi tra le registrazioni.</p></div>
+<div class="bars14"><div><span>Tutti ricevuti</span><i style="width:81.69%"></i><b>33,1 cm</b></div><div><span>Metà persi</span><i style="width:80.2%"></i><b>32,5 cm</b></div><div><span>Nessun contatto</span><i style="width:100%"></i><b>40,6 cm</b></div></div></section>
 <article class="story p14">
-<h2>Riproduzione precalcolata</h2>
-<p>UTIAS MR.CLAM, sessione 2 · seed 14 · calibrazione stimata · passi di un secondo · finestra di 30 pose · tre iterazioni GBP per passo. I controlli selezionano risultati salvati: non simulano pacchetti e non ripetono l'inferenza.</p>
+<h2 id="replay">Segui i cinque robot</h2>
+<p>Premi Riproduci per seguire i robot numerati. Le linee continue mostrano la stima di ogni robot. I percorsi tratteggiati mostrano la stima di un solo computer con i dati di tutti.</p>
+<p class="context14">Il replay usa le stime salvate della registrazione 2. Cambia la perdita di messaggi o il raggio di comunicazione per confrontare le prove.</p>
 <div id="p14-interactive" hidden>
   <div class="p14-controls">
-    <label>Variabile di comunicazione
+    <label>Cosa modificare
       <select id="p14-sweep"><option value="loss">Perdita</option><option value="range">Raggio</option></select>
     </label>
-    <label>Impostazione testata
+    <label>Valore testato
       <select id="p14-scenario"></select>
     </label>
     <label>Tipo di stima
@@ -78,8 +98,8 @@
       </div>
     </figure>
     <section class="p14-card p14-traffic">
-      <h3>Attività dei collegamenti a questo passo</h3>
-      <p>Riproduzione verificata del trasporto: tre iterazioni in entrambe le direzioni. I conteggi si riferiscono alla condizione GBP selezionata.</p>
+      <h3>Messaggi in questo secondo</h3>
+      <p>Le linee verdi indicano le consegne, i trattini rosa le perdite e i punti viola i collegamenti fuori portata.</p>
       <div id="p14-traffic-bar" class="p14-traffic-bar" aria-hidden="true"><span></span><span></span><span></span></div>
       <dl class="p14-traffic-totals">
         <div><dt class="p14-delivered">Consegnati</dt><dd id="p14-tick-delivered">—</dd></div>
@@ -96,7 +116,7 @@
       </details>
     </section>
   </div>
-  <h3>Accuratezza e comunicazione · intera prova selezionata</h3>
+  <details class="more14"><summary>Esamina i dati e la calibrazione dei sensori</summary><h3>Accuratezza e comunicazione · intera prova selezionata</h3>
   <dl id="p14-metrics" class="p14-metrics" aria-live="polite"></dl>
   <div class="p14-diagnostics">
     <section class="p14-card">
@@ -122,7 +142,7 @@
     </section>
   </div>
   <p id="p14-fingerprint"></p>
-</div>
+</details></div>
 <p id="p14-status" role="status" hidden></p>
 <figure id="p14-static" class="figure">
   <img src="/assets/projects/p14-replay.svg" width="720" height="418" alt="Cinque traiettorie della sessione 2 senza perdita di pacchetti: GBP a linea continua, stima centralizzata a tratteggio.">
@@ -138,18 +158,23 @@
 <tr><th scope="row">Stima centralizzata</th><td>0,181</td></tr>
 </tbody>
 </table>
-<h2>Che cosa viene confrontato?</h2>
+<h2 id="method">Come si orientano i robot</h2>
+<p>Un robot può stimare la distanza percorsa dal movimento delle ruote. I piccoli errori si sommano. Riconoscere un punto di riferimento sulla mappa aiuta a correggere la stima. Anche vedere un altro robot aiuta, se i due possono scambiarsi le stime di posizione.</p>
+<p>Ho implementato in Python tre metodi per stimare la posizione. Ogni robot poteva lavorare da solo, scambiare stime con i vicini o inviare tutti i dati a un solo computer. Ho verificato i risultati usando posizioni misurate separatamente con un sistema di motion capture.</p>
+<details class="more14"><summary>Note tecniche e configurazione delle prove</summary>
+<p>Il metodo distribuito usa la propagazione gaussiana delle credenze (GBP). La registrazione 2 usa il seme 14, la calibrazione stimata, passi di un secondo e tre cicli di messaggi per passo. Il risultato principale confronta l’errore medio di traiettoria causale nelle registrazioni 2–9 con tre semi per registrazione.</p>
 <p>Ogni robot combina odometria e osservazioni di distanza e direzione in una finestra di pose. Nella stima distribuita i vicini si scambiano riassunti gaussiani; la stima centralizzata risolve invece il problema congiunto. La finestra evidenzia gli ultimi 30 passi, anche durante l'avvio; gli stati possono mancare quando i dati non permettono una stima.</p>
 <p>L'errore assoluto di traiettoria (ATE) è lo scarto quadratico medio di posizione rispetto al motion capture, riservato alla valutazione. Le differenze appaiate usano gli stessi istanti validi del caso senza perdita. Le misure di calibrazione sui dati reali sono scarti dalla stima centralizzata, non errori rispetto a offset noti. I conteggi comprendono richieste e risposte sull'intera prova selezionata. Le prestazioni relative dei metodi e delle impostazioni possono cambiare da una registrazione all'altra.</p>
 <p>I conteggi dei collegamenti derivano dalla riesecuzione con tracciamento del trasporto deterministico, confrontata passo per passo con il registro verificato, non da misure radio. Un pacchetto bloccato non ha superato il filtro di distanza; uno perso l'ha superato ma non è arrivato. I collegamenti uniscono le stime mostrate soltanto se entrambe le posizioni sono disponibili.</p>
-<p>Le coordinate hanno un'origine traslata e sono arrotondate al centimetro. Sono incluse solo stime derivate e conteggi dei pacchetti, senza tracce di motion capture, coordinate originali della mappa o identificativi dei pacchetti. Lo studio è provvisorio e l'accordo con il docente è in attesa.</p>
+<p>Il replay mostra le posizioni stimate arrotondate al centimetro con origine traslata.</p>
 <h2>Fonti</h2>
 <ul><li><a href="https://arxiv.org/abs/2401.15036">Murai et al. · Localizzazione distribuita e autocalibrazione con GBP</a></li>
 <li><a href="https://arxiv.org/abs/2202.03314">Murai et al. · Una rete di robot per la localizzazione distribuita</a></li>
-<li><a href="https://doi.org/10.1177/0278364911398404">Leung et al. · Dataset UTIAS MR.CLAM</a></li></ul>
+<li><a href="https://doi.org/10.1177/0278364911398404">Leung et al. · Dataset UTIAS MR.CLAM</a></li></ul></details>
+<div class="actions"><a class="button" href="mailto:olivieri.1973323@studenti.uniroma1.it">Contatta Alessio ↗</a><a href="/it/projects.html">Altri progetti</a></div>
 </article>
 </main>
-<footer><span>© 2026 Alessio Olivieri</span><span><a href="/it/projects.html">Progetti</a></span></footer>
+<footer><span>© 2027 Alessio Olivieri</span><span><a href="/it/projects.html">Progetti</a></span></footer>
 </div>
 </body>
 </html>

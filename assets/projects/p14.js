@@ -75,8 +75,8 @@
 
   function project([x, y]) {
     const [x0, y0, x1, y1] = data.bounds_cm;
-    const scale = Math.min((canvas.width - 90) / (x1 - x0), (canvas.height - 70) / (y1 - y0));
-    return [canvas.width / 2 + (x - (x0 + x1) / 2) * scale, canvas.height / 2 - (y - (y0 + y1) / 2) * scale];
+    const scale = Math.min((canvas.height - 90) / (x1 - x0), (canvas.width - 90) / (y1 - y0));
+    return [canvas.width / 2 + (y - (y0 + y1) / 2) * scale, canvas.height / 2 + (x - (x0 + x1) / 2) * scale];
   }
 
   function line(context, a, b) {
@@ -132,8 +132,8 @@
     ctx.setLineDash([]);
     const [, , x1, y1] = data.bounds_cm;
     const pitch = Math.max(x1, y1) > 1600 ? 200 : 100;
-    for (let x = 0; x <= x1; x += pitch) line(ctx, [project([x, 0])[0], 24], [project([x, 0])[0], h - 24]);
-    for (let y = 0; y <= y1; y += pitch) line(ctx, [24, project([0, y])[1]], [w - 24, project([0, y])[1]]);
+    for (let x = 0; x <= x1; x += pitch) line(ctx, [24, project([x, 0])[1]], [w - 24, project([x, 0])[1]]);
+    for (let y = 0; y <= y1; y += pitch) line(ctx, [project([0, y])[0], 24], [project([0, y])[0], h - 24]);
     ctx.drawImage(trail, 0, 0);
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
@@ -174,7 +174,7 @@
       ctx.fillText(i + 1, x - 4 * markerScale, y + 4.5 * markerScale);
     });
     ctx.fillStyle = "#e9eff5";
-    ctx.fillRect(26, h - 26, project([100, 0])[0] - project([0, 0])[0], 2);
+    ctx.fillRect(26, h - 26, project([0, 100])[0] - project([0, 0])[0], 2);
     ctx.font = `600 ${16 * markerScale}px system-ui`;
     ctx.fillText("1 m", 26, h - 32);
     $("robots").textContent = present.length
@@ -427,7 +427,20 @@
       `Run fingerprint (source / data / settings): ${fp.source} / ${fp.data} / ${fp.settings}`,
       `Impronta del run (codice / dati / configurazione): ${fp.source} / ${fp.data} / ${fp.settings}`);
     populate();
-    time.value = Math.min(600, Number(time.max));
+    const focusExample = () => {
+      setPlaying(false);
+      sweep.value = "loss";
+      populate();
+      scenario.value = document.querySelector('input[name="loss14"]:checked').value;
+      product.value = "causal";
+      view.value = "compare";
+      time.value = Math.min(152, Number(time.max));
+    };
+    focusExample();
+    document.getElementById("jump14").addEventListener("click", () => {
+      focusExample();
+      void selectScenario();
+    });
     await selectScenario();
     sweep.addEventListener("change", () => { populate(); void selectScenario(); });
     scenario.addEventListener("change", selectScenario);
