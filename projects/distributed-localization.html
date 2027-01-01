@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/showcase.css">
-<link rel="stylesheet" href="../assets/projects/p14.css">
-<script src="../assets/projects/p14.js" defer></script>
+<link rel="stylesheet" href="../assets/projects/p14.css?v=2">
+<script src="../assets/projects/p14.js?v=2" defer></script>
 <link rel="alternate" hreflang="en" href="https://alessio-olivieri.github.io/projects/distributed-localization.html">
 <link rel="alternate" hreflang="it" href="https://alessio-olivieri.github.io/it/projects/distributed-localization.html">
 <link rel="alternate" hreflang="x-default" href="https://alessio-olivieri.github.io/projects/distributed-localization.html">
@@ -37,12 +37,12 @@
 <input id="none14" type="radio" name="loss14" value="gbp-fit" checked><label for="none14">0%</label>
 <input id="half14" type="radio" name="loss14" value="loss-50"><label for="half14">50%</label>
 <input id="all14" type="radio" name="loss14" value="loss-100"><label for="all14">100%</label>
-</div><div aria-live="polite"><div class="sample sample-0"><img width="650" height="360" src="/assets/projects/p14-paths-0.svg" alt="Estimated paths of five robots, each with a numbered endpoint.">
- <div class="reading"><strong>18.7 cm</strong><span>Position error over the full run</span></div>
- <p>All messages get through.</p></div><div class="sample sample-50"><img width="650" height="360" src="/assets/projects/p14-paths-50.svg" alt="Estimated paths of five robots, each with a numbered endpoint.">
- <div class="reading"><strong>19.0 cm</strong><span>Position error over the full run</span></div>
- <p>Losing half the messages adds just 3 mm of error in this run.</p></div><div class="sample sample-100"><img width="650" height="360" src="/assets/projects/p14-paths-100.svg" alt="Estimated paths of five robots, each with a numbered endpoint.">
- <div class="reading"><strong>26.8 cm</strong><span>Position error over the full run</span></div>
+</div><div aria-live="polite"><div class="sample sample-0"><img width="650" height="360" src="/assets/projects/p14-paths-0.svg?v=2" alt="Five estimated positions in color and measured positions in white.">
+ <div class="key14">● Estimated position　+ Actual position</div><div class="reading"><strong>18.7 cm</strong><span>Position error over the full run</span></div>
+ <p>All messages get through.</p></div><div class="sample sample-50"><img width="650" height="360" src="/assets/projects/p14-paths-50.svg?v=2" alt="Five estimated positions in color and measured positions in white.">
+ <div class="key14">● Estimated position　+ Actual position</div><div class="reading"><strong>19.0 cm</strong><span>Position error over the full run</span></div>
+ <p>Losing half the messages adds just 3 mm of error in this run.</p></div><div class="sample sample-100"><img width="650" height="360" src="/assets/projects/p14-paths-100.svg?v=2" alt="Five estimated positions in color and measured positions in white.">
+ <div class="key14">● Estimated position　+ Actual position</div><div class="reading"><strong>26.8 cm</strong><span>Position error over the full run</span></div>
  <p>Each robot now relies on its own sensors and the map.</p></div></div></fieldset></section>
 <section class="finding14"><div><span class="eyebrow">Across eight test recordings</span>
 <h2>18% less position error</h2>
@@ -50,8 +50,9 @@
 <div class="bars14"><div><span>All delivered</span><i style="width:81.69%"></i><b>33.1 cm</b></div><div><span>Half lost</span><i style="width:80.2%"></i><b>32.5 cm</b></div><div><span>No contact</span><i style="width:100%"></i><b>40.6 cm</b></div></div></section>
 <article class="story p14">
 <h2 id="replay">Follow the five robots</h2>
-<p>Press Play to follow the numbered robots. Solid lines trace each robot’s own estimate. Dashed paths show what a single computer calculated using everyone’s data.</p>
-<p class="context14">This replay uses saved estimates from recording 2. Change the loss rate or communication range to compare tested runs.</p>
+<p>Press Play to follow each robot. The colored dot shows where it thinks it is. The white cross shows where motion capture placed it. The distance between them is its position error.</p>
+<p class="context14">Change how many messages get through. The real journeys stay the same.</p>
+<p class="context14"><a href="https://asrl.utias.utoronto.ca/datasets/mrclam/">Robot data and motion capture · UTIAS MR.CLAM, recording 2 (Leung et al., 2011)</a></p>
 <div id="p14-interactive" hidden>
   <div class="p14-controls">
     <label>What to change
@@ -65,7 +66,7 @@
     </label>
     <label>Trajectory layers
       <select id="p14-view">
-        <option value="compare">GBP + central</option><option value="isolation">GBP + local</option>
+        <option value="truth" selected>Actual vs estimated</option><option value="compare">GBP + central</option><option value="isolation">GBP + local</option>
         <option value="gbp">GBP only</option><option value="central">Central only</option><option value="local">Local only</option>
       </select>
     </label>
@@ -73,10 +74,12 @@
   <p>Loss and radius were swept separately. Untested combinations are unavailable.</p>
   <div class="p14-stage">
     <figure class="p14-map-panel">
-      <div class="p14-map-head"><span class="kicker">Estimated trajectories</span><span id="p14-map-key"></span></div>
-      <canvas id="p14-map" width="900" height="570" role="img" aria-label="Five estimated robot paths in a fixed equal-aspect view" aria-describedby="p14-window-label p14-robots"></canvas>
+      <div class="p14-map-head"><span class="kicker">Robot positions</span><span id="p14-map-key"></span></div>
+      <canvas id="p14-map" width="900" height="570" role="img" aria-label="Five robot paths with numbered estimates and optional motion capture references" aria-describedby="p14-window-label p14-robots p14-errors"></canvas>
+      <div class="key14" id="p14-actual-key">● Estimated position　+ Actual position</div>
+      <div class="error14"><div id="p14-error-title"></div><div id="p14-errors"></div></div>
       <figcaption class="p14-map-caption">
-        <label><input id="p14-show-links" type="checkbox" checked>Overlay communication links</label>
+        <label><input id="p14-show-links" type="checkbox">Overlay communication links</label>
         <output id="p14-robots" aria-live="off"></output>
       </figcaption>
       <ul class="p14-legend" aria-label="Path legend">
@@ -166,11 +169,11 @@
 <p>Each robot combines odometry and range/bearing observations in a local pose window. In the distributed solve, neighbors exchange Gaussian summaries; the central fit instead solves the joint problem. The displayed window marks the most recent 30 ticks, including startup; the plotted states can be absent when inputs do not support an estimate.</p>
 <p>Absolute trajectory error (ATE) is RMS position error against withheld motion capture. Paired changes use common valid timestamps against the lossless fit. Real-data calibration numbers are disagreement with the central fit, not error against known offsets. Packet counts include requests and replies over the whole selected run. The two methods and communication settings need not rank the same across recordings.</p>
 <p>Link counts come from instrumenting the deterministic packet transport and matching every resulting tick to its verified ledger, not from radio measurements. A blocked packet did not pass the range gate; a dropped one passed the gate but was lost. Links join displayed estimates only when both endpoint positions are available.</p>
-<p>The replay shows estimated positions rounded to centimetres with a shifted origin.</p>
+<p>The map rounds positions to centimetres. Each error uses the original estimate and motion capture interpolated to the same instant, even for finalized estimates. A dash means one of the two positions is unavailable.</p>
 <h2>Sources</h2>
 <ul><li><a href="https://arxiv.org/abs/2401.15036">Murai et al. · Distributed localization and auto-calibration with GBP</a></li>
 <li><a href="https://arxiv.org/abs/2202.03314">Murai et al. · A Robot Web for distributed localization</a></li>
-<li><a href="https://doi.org/10.1177/0278364911398404">Leung et al. · UTIAS MR.CLAM dataset</a></li></ul></details>
+<li><a href="https://doi.org/10.1177/0278364911398404">Leung, Halpern, Barfoot & Liu (2011). The UTIAS Multi-Robot Cooperative Localization and Mapping Dataset. IJRR, 30(8), 969–974.</a></li></ul></details>
 <div class="actions"><a class="button" href="mailto:olivieri.1973323@studenti.uniroma1.it">Contact Alessio ↗</a><a href="../projects.html">See more projects</a></div>
 </article>
 </main>

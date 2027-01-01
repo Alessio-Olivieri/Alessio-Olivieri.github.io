@@ -20,14 +20,14 @@
   const packetColors = ["#a7f0d1", "#ff9eb2", "#b3b0cd"];
   const packetDashes = [[], [6, 4], [1, 5]];
   const styles = {gbp: [], central: [6, 4], local: [2, 4]};
-  const layers = {compare: ["central", "gbp"], isolation: ["local", "gbp"],
+  const layers = {truth: ["gbp"], compare: ["central", "gbp"], isolation: ["local", "gbp"],
     gbp: ["gbp"], central: ["central"], local: ["local"]};
   const sweeps = {
     loss: [["gbp-fit", "0%"], ...[25, 50, 75, 90, 100].map(n => [`loss-${n}`, `${n}%`])],
     range: [["gbp-fit", tr("Unlimited", "Illimitato")], ...[0, 2, 3, 4].map(n => [`range-${n}`, `${n} m`])]
   };
   const detailCache = new Map();
-  let data, linkData, calibrationData, trailKey, trailTick = -1;
+  let reference, data, linkData, calibrationData, trailKey, trailTick = -1;
   let selection = 0, calibrationSelection = 0, animation = 0, lastTime = null, elapsed = 0;
   let playing = false, detailsFailed = false;
 
@@ -86,12 +86,12 @@
     context.stroke();
   }
 
-  function trace(context, paths, lo, hi, style, width, opacity) {
+  function trace(context, paths, lo, hi, style, width, opacity, color) {
     context.setLineDash(style);
     context.lineWidth = width;
     context.globalAlpha = opacity;
     paths.forEach((path, i) => {
-      context.strokeStyle = colors[i];
+      context.strokeStyle = color || colors[i];
       context.beginPath();
       let open = false;
       for (let k = lo; k <= hi; k++) {
@@ -114,6 +114,13 @@
     const tracks = Object.fromEntries(active.map(layer => [layer,
       data.cases[layer === "gbp" ? scenario.value : `${layer}-fit`][product.value].paths]));
     const primary = tracks.gbp || tracks[active[0]];
+    const actual = view.value === "truth";
+    const source = tracks.gbp ? scenario.value : active[0] + "-fit";
+    const solver = tracks.gbp ? "GBP" : view.selectedOptions[0].textContent;
+    $("error-title").textContent = tr("Position error now", "Errore di posizione attuale") + " · " + solver + " (cm)";
+    reference.errors[source][product.value].forEach((path, i) => {
+      $("errors").children[i].lastChild.textContent = path[k] === null ? "—" : fmt(path[k], 1);
+    });
     const key = `${view.value}/${product.value}/${scenario.value}`;
     if (trailKey !== key || k < trailTick) {
       ink.clearRect(0, 0, w, h);
@@ -138,6 +145,7 @@
     ctx.lineJoin = "round";
     ctx.lineCap = "round";
     for (const layer of active) trace(ctx, tracks[layer], start, k, styles[layer], layer === "gbp" ? 3.8 : 2.4, .94);
+    if (actual) trace(ctx, reference.actual, start, k, [7, 6], 2.4, .85, "#fff");
     if ($("show-links").checked && tracks.gbp) {
       for (const [i, j, ...counts] of pairs) {
         const a = primary[i - 1][k], b = primary[j - 1][k];
@@ -161,7 +169,27 @@
     primary.forEach((path, i) => {
       if (path[k] === null) return;
       present.push(i + 1);
-      const [x, y] = project(path[k]);
+      let [x, y] = project(path[k]);
+      if (actual) {
+        const measured = reference.actual[i][k];
+        const [u, v] = measured ? project(measured) : [x, y];
+        const offset = 23 * markerScale;
+        const labelX = x + (x < u ? -offset : offset);
+        const labelY = y + (y < v ? -offset : offset);
+        ctx.strokeStyle = colors[i];
+        ctx.lineWidth = 2;
+        line(ctx, [x, y], [labelX, labelY]);
+        ctx.strokeStyle = "#fff";
+        line(ctx, [x, y], [u, v]);
+        ctx.beginPath();
+        ctx.arc(x, y, 7 * markerScale, 0, Math.PI * 2);
+        ctx.fillStyle = colors[i];
+        ctx.fill();
+        ctx.strokeStyle = "#101c29";
+        ctx.stroke();
+        x = labelX;
+        y = labelY;
+      }
       ctx.beginPath();
       ctx.arc(x, y, 10 * markerScale, 0, 2 * Math.PI);
       ctx.fillStyle = colors[i];
@@ -172,6 +200,17 @@
       ctx.font = `700 ${13 * markerScale}px system-ui`;
       ctx.fillStyle = "#0b111a";
       ctx.fillText(i + 1, x - 4 * markerScale, y + 4.5 * markerScale);
+    });
+    if (actual) reference.actual.forEach(path => {
+      if (!path[k]) return;
+      const [x, y] = project(path[k]);
+      const r = 9 * markerScale;
+      for (const [color, width] of [["#091422", 6], ["white", 3]]) {
+        ctx.strokeStyle = color;
+        ctx.lineWidth = width * markerScale;
+        line(ctx, [x - r, y], [x + r, y]);
+        line(ctx, [x, y - r], [x, y + r]);
+      }
     });
     ctx.fillStyle = "#e9eff5";
     ctx.fillRect(26, h - 26, project([0, 100])[0] - project([0, 0])[0], 2);
@@ -337,6 +376,8 @@
   }
 
   function renderView() {
+    $("actual-key").hidden = view.value !== "truth";
+    document.querySelector(".p14-legend").hidden = view.value === "truth";
     $("map-key").textContent = view.selectedOptions[0].textContent;
     $("show-links").disabled = !layers[view.value].includes("gbp");
     renderTime();
@@ -405,9 +446,9 @@
     setPlaying(false);
     sweep.value = "loss";
     product.value = "causal";
-    view.value = "compare";
+    view.value = "truth";
     speed.value = "20";
-    $("show-links").checked = true;
+    $("show-links").checked = false;
     $("cal-source").value = "gbp";
     $("robot").value = "0";
     populate();
@@ -416,7 +457,15 @@
   }
 
   async function load() {
-    data = await pack("p14");
+    [data, reference] = await Promise.all([pack("p14"), pack("p14-reference")]);
+    if (Object.keys(data.fingerprints).some(key => reference.fingerprints[key] !== data.fingerprints[key]))
+      throw new Error("Motion capture fingerprint mismatch");
+    colors.forEach((color, i) => {
+      const item = document.createElement("div");
+      item.style.color = color;
+      item.append("Robot " + (i + 1), document.createElement("strong"));
+      $("errors").append(item);
+    });
     if (!ctx || !ink || data.encoding !== "resetting-integer-deltas-v1") throw new Error("Replay unavailable");
     for (const condition of Object.values(data.cases)) {
       for (const value of Object.values(condition)) value.paths = value.paths.map(track => samples(track, 2));
@@ -433,7 +482,8 @@
       populate();
       scenario.value = document.querySelector('input[name="loss14"]:checked').value;
       product.value = "causal";
-      view.value = "compare";
+      view.value = "truth";
+      $("show-links").checked = false;
       time.value = Math.min(152, Number(time.max));
     };
     focusExample();

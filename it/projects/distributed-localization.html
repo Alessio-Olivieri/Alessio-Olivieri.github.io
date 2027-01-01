@@ -12,8 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/showcase.css">
-<link rel="stylesheet" href="/assets/projects/p14.css">
-<script src="/assets/projects/p14.js" defer></script>
+<link rel="stylesheet" href="/assets/projects/p14.css?v=2">
+<script src="/assets/projects/p14.js?v=2" defer></script>
 <link rel="alternate" hreflang="en" href="https://alessio-olivieri.github.io/projects/distributed-localization.html">
 <link rel="alternate" hreflang="it" href="https://alessio-olivieri.github.io/it/projects/distributed-localization.html">
 <link rel="alternate" hreflang="x-default" href="https://alessio-olivieri.github.io/projects/distributed-localization.html">
@@ -37,12 +37,12 @@
 <input id="none14" type="radio" name="loss14" value="gbp-fit" checked><label for="none14">0%</label>
 <input id="half14" type="radio" name="loss14" value="loss-50"><label for="half14">50%</label>
 <input id="all14" type="radio" name="loss14" value="loss-100"><label for="all14">100%</label>
-</div><div aria-live="polite"><div class="sample sample-0"><img width="650" height="360" src="/assets/projects/p14-paths-0.svg" alt="Percorsi stimati di cinque robot, ciascuno con un punto finale numerato.">
- <div class="reading"><strong>18,7 cm</strong><span>Errore di posizione sull’intera prova</span></div>
- <p>Tutti i messaggi arrivano.</p></div><div class="sample sample-50"><img width="650" height="360" src="/assets/projects/p14-paths-50.svg" alt="Percorsi stimati di cinque robot, ciascuno con un punto finale numerato.">
- <div class="reading"><strong>19,0 cm</strong><span>Errore di posizione sull’intera prova</span></div>
- <p>In questa prova, perdere metà dei messaggi aggiunge solo 3 mm di errore.</p></div><div class="sample sample-100"><img width="650" height="360" src="/assets/projects/p14-paths-100.svg" alt="Percorsi stimati di cinque robot, ciascuno con un punto finale numerato.">
- <div class="reading"><strong>26,8 cm</strong><span>Errore di posizione sull’intera prova</span></div>
+</div><div aria-live="polite"><div class="sample sample-0"><img width="650" height="360" src="/assets/projects/p14-paths-0.svg?v=2" alt="Cinque posizioni stimate a colori e posizioni misurate in bianco.">
+ <div class="key14">● Posizione stimata　+ Posizione reale</div><div class="reading"><strong>18,7 cm</strong><span>Errore di posizione sull’intera prova</span></div>
+ <p>Tutti i messaggi arrivano.</p></div><div class="sample sample-50"><img width="650" height="360" src="/assets/projects/p14-paths-50.svg?v=2" alt="Cinque posizioni stimate a colori e posizioni misurate in bianco.">
+ <div class="key14">● Posizione stimata　+ Posizione reale</div><div class="reading"><strong>19,0 cm</strong><span>Errore di posizione sull’intera prova</span></div>
+ <p>In questa prova, perdere metà dei messaggi aggiunge solo 3 mm di errore.</p></div><div class="sample sample-100"><img width="650" height="360" src="/assets/projects/p14-paths-100.svg?v=2" alt="Cinque posizioni stimate a colori e posizioni misurate in bianco.">
+ <div class="key14">● Posizione stimata　+ Posizione reale</div><div class="reading"><strong>26,8 cm</strong><span>Errore di posizione sull’intera prova</span></div>
  <p>Ora ogni robot si affida solo ai propri sensori e alla mappa.</p></div></div></fieldset></section>
 <section class="finding14"><div><span class="eyebrow">Su otto registrazioni di test</span>
 <h2>18% di errore in meno</h2>
@@ -50,8 +50,9 @@
 <div class="bars14"><div><span>Tutti ricevuti</span><i style="width:81.69%"></i><b>33,1 cm</b></div><div><span>Metà persi</span><i style="width:80.2%"></i><b>32,5 cm</b></div><div><span>Nessun contatto</span><i style="width:100%"></i><b>40,6 cm</b></div></div></section>
 <article class="story p14">
 <h2 id="replay">Segui i cinque robot</h2>
-<p>Premi Riproduci per seguire i robot numerati. Le linee continue mostrano la stima di ogni robot. I percorsi tratteggiati mostrano la stima di un solo computer con i dati di tutti.</p>
-<p class="context14">Il replay usa le stime salvate della registrazione 2. Cambia la perdita di messaggi o il raggio di comunicazione per confrontare le prove.</p>
+<p>Premi Riproduci per seguire i robot. Il punto colorato indica dove il robot pensa di essere. La croce bianca indica la posizione misurata dal sistema di motion capture. La distanza tra i due è l’errore di posizione.</p>
+<p class="context14">Cambia la percentuale di messaggi ricevuti. I percorsi reali restano gli stessi.</p>
+<p class="context14"><a href="https://asrl.utias.utoronto.ca/datasets/mrclam/">Dati dei robot e motion capture · UTIAS MR.CLAM, registrazione 2 (Leung et al., 2011)</a></p>
 <div id="p14-interactive" hidden>
   <div class="p14-controls">
     <label>Cosa modificare
@@ -65,7 +66,7 @@
     </label>
     <label>Traiettorie a confronto
       <select id="p14-view">
-        <option value="compare">GBP + centrale</option><option value="isolation">GBP + locale</option>
+        <option value="truth" selected>Reale e stimata</option><option value="compare">GBP + centrale</option><option value="isolation">GBP + locale</option>
         <option value="gbp">Solo GBP</option><option value="central">Solo centralizzata</option><option value="local">Solo locale</option>
       </select>
     </label>
@@ -73,10 +74,12 @@
   <p>Perdita e raggio sono stati variati separatamente. Le combinazioni non testate non sono disponibili.</p>
   <div class="p14-stage">
     <figure class="p14-map-panel">
-      <div class="p14-map-head"><span class="kicker">Traiettorie stimate</span><span id="p14-map-key"></span></div>
-      <canvas id="p14-map" width="900" height="570" role="img" aria-label="Cinque traiettorie stimate in una vista fissa con la stessa scala sui due assi" aria-describedby="p14-window-label p14-robots"></canvas>
+      <div class="p14-map-head"><span class="kicker">Posizioni dei robot</span><span id="p14-map-key"></span></div>
+      <canvas id="p14-map" width="900" height="570" role="img" aria-label="Percorsi di cinque robot con stime numerate e posizioni misurate opzionali" aria-describedby="p14-window-label p14-robots p14-errors"></canvas>
+      <div class="key14" id="p14-actual-key">● Posizione stimata　+ Posizione reale</div>
+      <div class="error14"><div id="p14-error-title"></div><div id="p14-errors"></div></div>
       <figcaption class="p14-map-caption">
-        <label><input id="p14-show-links" type="checkbox" checked>Mostra i collegamenti di comunicazione</label>
+        <label><input id="p14-show-links" type="checkbox">Mostra i collegamenti di comunicazione</label>
         <output id="p14-robots" aria-live="off"></output>
       </figcaption>
       <ul class="p14-legend" aria-label="Legenda delle traiettorie">
@@ -166,11 +169,11 @@
 <p>Ogni robot combina odometria e osservazioni di distanza e direzione in una finestra di pose. Nella stima distribuita i vicini si scambiano riassunti gaussiani; la stima centralizzata risolve invece il problema congiunto. La finestra evidenzia gli ultimi 30 passi, anche durante l'avvio; gli stati possono mancare quando i dati non permettono una stima.</p>
 <p>L'errore assoluto di traiettoria (ATE) è lo scarto quadratico medio di posizione rispetto al motion capture, riservato alla valutazione. Le differenze appaiate usano gli stessi istanti validi del caso senza perdita. Le misure di calibrazione sui dati reali sono scarti dalla stima centralizzata, non errori rispetto a offset noti. I conteggi comprendono richieste e risposte sull'intera prova selezionata. Le prestazioni relative dei metodi e delle impostazioni possono cambiare da una registrazione all'altra.</p>
 <p>I conteggi dei collegamenti derivano dalla riesecuzione con tracciamento del trasporto deterministico, confrontata passo per passo con il registro verificato, non da misure radio. Un pacchetto bloccato non ha superato il filtro di distanza; uno perso l'ha superato ma non è arrivato. I collegamenti uniscono le stime mostrate soltanto se entrambe le posizioni sono disponibili.</p>
-<p>Il replay mostra le posizioni stimate arrotondate al centimetro con origine traslata.</p>
+<p>La mappa arrotonda le posizioni al centimetro. Ogni errore usa la stima originale e la posizione misurata interpolata allo stesso istante, anche per le stime definitive. Un trattino indica che manca una delle due posizioni.</p>
 <h2>Fonti</h2>
 <ul><li><a href="https://arxiv.org/abs/2401.15036">Murai et al. · Localizzazione distribuita e autocalibrazione con GBP</a></li>
 <li><a href="https://arxiv.org/abs/2202.03314">Murai et al. · Una rete di robot per la localizzazione distribuita</a></li>
-<li><a href="https://doi.org/10.1177/0278364911398404">Leung et al. · Dataset UTIAS MR.CLAM</a></li></ul></details>
+<li><a href="https://doi.org/10.1177/0278364911398404">Leung, Halpern, Barfoot &amp; Liu (2011). The UTIAS Multi-Robot Cooperative Localization and Mapping Dataset. IJRR, 30(8), 969–974.</a></li></ul></details>
 <div class="actions"><a class="button" href="mailto:olivieri.1973323@studenti.uniroma1.it">Contatta Alessio ↗</a><a href="/it/projects.html">Altri progetti</a></div>
 </article>
 </main>

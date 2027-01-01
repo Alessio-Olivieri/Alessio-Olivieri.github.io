@@ -457,5 +457,15 @@
   "Tested value": "Valore testato",
   "Messages this second": "Messaggi in questo secondo",
   "Green lines show deliveries. Pink dashes show lost messages. Purple dots mark links out of range.": "Le linee verdi indicano le consegne, i trattini rosa le perdite e i punti viola i collegamenti fuori portata.",
-  "The replay shows estimated positions rounded to centimetres with a shifted origin.": "Il replay mostra le posizioni stimate arrotondate al centimetro con origine traslata."
+  "The replay shows estimated positions rounded to centimetres with a shifted origin.": "Il replay mostra le posizioni stimate arrotondate al centimetro con origine traslata.",
+  "Five estimated positions in color and measured positions in white.": "Cinque posizioni stimate a colori e posizioni misurate in bianco.",
+  "Press Play to follow each robot. The colored dot shows where it thinks it is. The white cross shows where motion capture placed it. The distance between them is its position error.": "Premi Riproduci per seguire i robot. Il punto colorato indica dove il robot pensa di essere. La croce bianca indica la posizione misurata dal sistema di motion capture. La distanza tra i due è l’errore di posizione.",
+  "Change how many messages get through. The real journeys stay the same.": "Cambia la percentuale di messaggi ricevuti. I percorsi reali restano gli stessi.",
+  "Robot positions": "Posizioni dei robot",
+  "Five robot paths with numbered estimates and optional motion capture references": "Percorsi di cinque robot con stime numerate e posizioni misurate opzionali",
+  "The map rounds positions to centimetres. Each error uses the original estimate and motion capture interpolated to the same instant, even for finalized estimates. A dash means one of the two positions is unavailable.": "La mappa arrotonda le posizioni al centimetro. Ogni errore usa la stima originale e la posizione misurata interpolata allo stesso istante, anche per le stime definitive. Un trattino indica che manca una delle due posizioni.",
+  "Leung, Halpern, Barfoot & Liu (2011). The UTIAS Multi-Robot Cooperative Localization and Mapping Dataset. IJRR, 30(8), 969–974.": "Leung, Halpern, Barfoot & Liu (2011). The UTIAS Multi-Robot Cooperative Localization and Mapping Dataset. IJRR, 30(8), 969–974.",
+  "● Estimated position　+ Actual position": "● Posizione stimata　+ Posizione reale",
+  "Actual vs estimated": "Reale e stimata",
+  "Robot data and motion capture · UTIAS MR.CLAM, recording 2 (Leung et al., 2011)": "Dati dei robot e motion capture · UTIAS MR.CLAM, registrazione 2 (Leung et al., 2011)"
 }
