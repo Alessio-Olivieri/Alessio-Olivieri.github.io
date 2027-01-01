@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Five robots, unreliable links</title>
+<meta name="description" content="A precomputed replay of five robots localizing with unreliable peer-to-peer communication.">
+<link rel="canonical" href="https://alessio-olivieri.github.io/projects/distributed-localization.html">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/showcase.css">
+<link rel="stylesheet" href="../assets/projects/p14.css">
+<script src="../assets/projects/p14.js" defer></script>
+<link rel="alternate" hreflang="en" href="https://alessio-olivieri.github.io/projects/distributed-localization.html">
+<link rel="alternate" hreflang="it" href="https://alessio-olivieri.github.io/it/projects/distributed-localization.html">
+<link rel="alternate" hreflang="x-default" href="https://alessio-olivieri.github.io/projects/distributed-localization.html">
+</head>
+<body><a class="skip-link" href="#main">Skip to content</a>
+<div class="wrap">
+<header class="nav"><a class="logo" href="../index.html" aria-label="Alessio Olivieri home">AO<span>.</span></a>
+<nav class="navlinks" aria-label="Primary"><a href="../projects.html" aria-current="page">Projects</a><a class="about-nav" href="../index.html#about">About</a><a href="../cv.pdf">Résumé</a><span class="language-switch" role="group" aria-label="Language"><a href="/projects/distributed-localization.html" lang="en" hreflang="en" aria-label="English" title="English" aria-current="true">EN</a><a href="/it/projects/distributed-localization.html" lang="it" hreflang="it" aria-label="Italiano" title="Italiano">IT</a></span></nav>
+</header>
+<main id="main">
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../projects.html">Projects</a><span aria-hidden="true">/</span><span>Five robots, unreliable links</span></nav>
+<section class="page-hero case-hero">
+<span class="eyebrow">MULTI-ROBOT LOCALIZATION · PRIVATE PREVIEW</span>
+<h1>Five robots, unreliable links</h1>
+<p class="lead">What happens to localization when five robots can no longer count on their messages getting through?</p>
+<p>Across eight held-out UTIAS MR.CLAM recordings, mean causal position error was 0.331 m with no packet loss, 0.325 m at 50% loss and 0.406 m with no communication. Complete isolation hurt on average; moderate packet loss did not always worsen position accuracy.</p>
+<div class="chips"><span class="chip">Gaussian belief propagation</span><span class="chip">SE(2)</span><span class="chip">Fixed lag</span></div>
+</section>
+<article class="story p14">
+<h2>Precomputed replay</h2>
+<p>UTIAS MR.CLAM session 2 · seed 14 · fitted calibration · one-second ticks · 30-pose window · three GBP rounds per tick. The controls select saved runs; they do not simulate packet events or rerun inference.</p>
+<div id="p14-interactive" hidden>
+  <div class="p14-controls">
+    <label>Communication sweep
+      <select id="p14-sweep"><option value="loss">Packet loss</option><option value="range">Range limit</option></select>
+    </label>
+    <label>Tested setting
+      <select id="p14-scenario"></select>
+    </label>
+    <label>Estimate type
+      <select id="p14-product"><option value="causal">Causal</option><option value="lagged">Finalized</option></select>
+    </label>
+    <label>Trajectory layers
+      <select id="p14-view">
+        <option value="compare">GBP + central</option><option value="isolation">GBP + local</option>
+        <option value="gbp">GBP only</option><option value="central">Central only</option><option value="local">Local only</option>
+      </select>
+    </label>
+  </div>
+  <p>Loss and radius were swept separately. Untested combinations are unavailable.</p>
+  <div class="p14-stage">
+    <figure class="p14-map-panel">
+      <div class="p14-map-head"><span class="kicker">Estimated trajectories</span><span id="p14-map-key"></span></div>
+      <canvas id="p14-map" width="900" height="570" role="img" aria-label="Five estimated robot paths in a fixed equal-aspect view" aria-describedby="p14-window-label p14-robots"></canvas>
+      <figcaption class="p14-map-caption">
+        <label><input id="p14-show-links" type="checkbox" checked>Overlay communication links</label>
+        <output id="p14-robots" aria-live="off"></output>
+      </figcaption>
+      <ul class="p14-legend" aria-label="Path legend">
+        <li><span class="p14-solid" aria-hidden="true"></span>GBP</li>
+        <li><span class="p14-dashed" aria-hidden="true"></span>Central fit</li>
+        <li><span class="p14-dotted" aria-hidden="true"></span>Local fit</li>
+      </ul>
+      <div class="p14-scrub">
+        <div class="p14-playback">
+          <button id="p14-play" type="button">Play</button>
+          <button id="p14-reset" type="button">Reset replay</button>
+          <label>Playback speed <select id="p14-speed"><option value="1">1×</option><option value="5">5×</option><option value="20" selected>20×</option><option value="60">60×</option></select></label>
+        </div>
+        <label for="p14-time">Recording time</label>
+        <output id="p14-time-label" for="p14-time" aria-live="off"></output>
+        <div class="p14-timeline" aria-hidden="true"><div id="p14-window"></div><div id="p14-cursor"></div></div>
+        <input id="p14-time" type="range" min="0" step="1">
+        <p id="p14-window-label"></p>
+      </div>
+    </figure>
+    <section class="p14-card p14-traffic">
+      <h3>Link activity at this tick</h3>
+      <p>Verified transport replay; all three rounds, both directions. Counts are for the selected GBP setting.</p>
+      <div id="p14-traffic-bar" class="p14-traffic-bar" aria-hidden="true"><span></span><span></span><span></span></div>
+      <dl class="p14-traffic-totals">
+        <div><dt class="p14-delivered">Delivered</dt><dd id="p14-tick-delivered">—</dd></div>
+        <div><dt class="p14-lost">Dropped</dt><dd id="p14-tick-lost">—</dd></div>
+        <div><dt class="p14-blocked">Range-blocked</dt><dd id="p14-tick-blocked">—</dd></div>
+      </dl>
+      <p id="p14-link-status" role="status"></p>
+      <details>
+        <summary>Packet counts by robot pair</summary>
+        <table class="p14-links-table">
+          <thead><tr><th scope="col">Pair</th><th scope="col">Delivered</th><th scope="col">Dropped</th><th scope="col">Blocked</th></tr></thead>
+          <tbody id="p14-link-rows"></tbody>
+        </table>
+      </details>
+    </section>
+  </div>
+  <h3>Accuracy and communication · entire selected run</h3>
+  <dl id="p14-metrics" class="p14-metrics" aria-live="polite"></dl>
+  <div class="p14-diagnostics">
+    <section class="p14-card">
+      <h3>Sensor and marker calibration</h3>
+      <div class="p14-cal-controls">
+        <label>Calibration source
+          <select id="p14-cal-source"><option value="gbp">Selected GBP setting</option><option value="central-fit">Central fit</option><option value="local-fit">Local fit</option></select>
+        </label>
+        <label>Robot
+          <select id="p14-robot"><option value="0">Robot 1</option><option value="1">Robot 2</option><option value="2">Robot 3</option><option value="3">Robot 4</option><option value="4">Robot 5</option></select>
+        </label>
+      </div>
+      <canvas id="p14-calibration" width="460" height="220" role="img" aria-label="Estimated sensor and marker offsets in the robot body frame" aria-describedby="p14-cal-values"></canvas>
+      <p id="p14-cal-values" class="p14-readout"></p>
+      <p>Body-frame estimates, not measured physical offsets. The sensor arrow shows estimated yaw; the marker is a point.</p>
+    </section>
+    <section class="p14-card">
+      <h3>Update size, not proof of convergence</h3>
+      <p>Maximum applied GBP update at each tick over the last 120 ticks. Pose and calibration coordinates mix metres and radians.</p>
+      <canvas id="p14-steps" width="460" height="150" role="img" aria-label="Recent maximum applied updates" aria-describedby="p14-step-text"></canvas>
+      <p id="p14-step-text" class="p14-readout"></p>
+      <p>Three GBP rounds per tick. Timing measures computation on the experiment host, not network or emission delay.</p>
+    </section>
+  </div>
+  <p id="p14-fingerprint"></p>
+</div>
+<p id="p14-status" role="status" hidden></p>
+<figure id="p14-static" class="figure">
+  <img src="/assets/projects/p14-replay.svg" width="720" height="418" alt="Five robot paths in session 2 with lossless communication; GBP is solid and central is dashed.">
+  <figcaption>Static view: complete lossless causal replay. Only estimated paths are shown.</figcaption>
+</figure>
+<table class="p14-table">
+<caption>Selected replay scores · session 2, seed 14 · causal position ATE</caption>
+<thead><tr><th scope="col">Setting</th><th scope="col">ATE (m)</th></tr></thead>
+<tbody>
+<tr><th scope="row">Lossless GBP</th><td>0.187</td></tr>
+<tr><th scope="row">50% packet loss</th><td>0.190</td></tr>
+<tr><th scope="row">100% packet loss</th><td>0.268</td></tr>
+<tr><th scope="row">Central fit</th><td>0.181</td></tr>
+</tbody>
+</table>
+<h2>What is being compared?</h2>
+<p>Each robot combines odometry and range/bearing observations in a local pose window. In the distributed solve, neighbors exchange Gaussian summaries; the central fit instead solves the joint problem. The displayed window marks the most recent 30 ticks, including startup; the plotted states can be absent when inputs do not support an estimate.</p>
+<p>Absolute trajectory error (ATE) is RMS position error against withheld motion capture. Paired changes use common valid timestamps against the lossless fit. Real-data calibration numbers are disagreement with the central fit, not error against known offsets. Packet counts include requests and replies over the whole selected run. The two methods and communication settings need not rank the same across recordings.</p>
+<p>Link counts come from instrumenting the deterministic packet transport and matching every resulting tick to its verified ledger, not from radio measurements. A blocked packet did not pass the range gate; a dropped one passed the gate but was lost. Links join displayed estimates only when both endpoint positions are available.</p>
+<p>Coordinates use a shifted origin and centimetre rounding. Only derived estimates and packet counts are included; no motion-capture traces, raw map coordinates or packet identities are included. This study is provisional; professor agreement is pending.</p>
+<h2>Sources</h2>
+<ul><li><a href="https://arxiv.org/abs/2401.15036">Murai et al. · Distributed localization and auto-calibration with GBP</a></li>
+<li><a href="https://arxiv.org/abs/2202.03314">Murai et al. · A Robot Web for distributed localization</a></li>
+<li><a href="https://doi.org/10.1177/0278364911398404">Leung et al. · UTIAS MR.CLAM dataset</a></li></ul>
+</article>
+</main>
+<footer><span>© 2026 Alessio Olivieri</span><span><a href="../projects.html">Projects</a></span></footer>
+</div>
+</body>
+</html>
